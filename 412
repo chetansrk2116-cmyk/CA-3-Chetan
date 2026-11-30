@@ -1,0 +1,27 @@
+
+char** fizzBuzz(int n, int* returnSize)
+{
+    static char* ans[10000];
+    static char result[10000][20];
+
+    *returnSize = n;
+
+    for (int i = 1; i <= n; i++)
+    {
+        ans[i-1] = result[i-1];
+
+        if (i % 15 == 0)
+            sprintf(ans[i-1], "FizzBuzz");
+
+        else if (i % 3 == 0)
+            sprintf(ans[i-1], "Fizz");
+
+        else if (i % 5 == 0)
+            sprintf(ans[i-1], "Buzz");
+
+        else
+            sprintf(ans[i-1], "%d", i);
+    }
+
+    return ans;
+}
